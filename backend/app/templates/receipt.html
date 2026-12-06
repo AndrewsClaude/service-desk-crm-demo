@@ -1,0 +1,36 @@
+{% extends "base_print.html" %}
+{% block title %}Квитанция {{ order.number }}{% endblock %}
+{% block content %}
+<h1>Квитанция о приёме</h1>
+<p class="muted">Заявка {{ order.number }} от {{ order.created_at.strftime("%d.%m.%Y") }}</p>
+
+<div class="grid">
+  <div>
+    <div class="label">Клиент</div>
+    <div class="value">{{ client.full_name }}</div>
+    <div>{{ client.phone }}</div>
+  </div>
+  <div>
+    <div class="label">Устройство</div>
+    <div class="value">{{ device.brand }} {{ device.model }}</div>
+    {% if device.serial_number %}<div>Серийный номер: {{ device.serial_number }}</div>{% endif %}
+  </div>
+  <div>
+    <div class="label">Заявленная проблема</div>
+    <div class="long-text">{{ order.reported_problem }}</div>
+  </div>
+  <div>
+    <div class="label">Состояние при приёме</div>
+    <div class="long-text">{{ order.intake_condition or "—" }}</div>
+  </div>
+  <div>
+    <div class="label">Комплектность</div>
+    <div class="long-text">{{ order.accessories or "—" }}</div>
+  </div>
+</div>
+
+<div class="signatures">
+  <div class="signature">Клиент</div>
+  <div class="signature">Принял сотрудник сервиса</div>
+</div>
+{% endblock %}

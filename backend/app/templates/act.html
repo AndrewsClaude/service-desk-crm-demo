@@ -1,0 +1,66 @@
+{% extends "base_print.html" %}
+{% block title %}Акт {{ order.number }}{% endblock %}
+{% block content %}
+<h1>Акт выполненных работ</h1>
+<p class="muted">Заявка {{ order.number }} от {{ order.created_at.strftime("%d.%m.%Y") }}</p>
+
+<div class="grid">
+  <div>
+    <div class="label">Клиент</div>
+    <div class="value">{{ client.full_name }}</div>
+    <div>{{ client.phone }}</div>
+  </div>
+  <div>
+    <div class="label">Устройство</div>
+    <div class="value">{{ device.brand }} {{ device.model }}</div>
+  </div>
+</div>
+
+<h2>Выполненные работы</h2>
+<table>
+  <thead><tr><th>Работа</th><th>Исполнитель</th><th>Дата</th><th>Стоимость</th></tr></thead>
+  <tbody>
+    {% for work in works %}
+      <tr>
+        <td>{{ work.title }}</td>
+        <td>{{ work.executor.full_name }}</td>
+        <td>{{ work.performed_at.strftime("%d.%m.%Y") }}</td>
+        <td>{{ work.cost }} ₽</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">Работы не добавлены</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Детали</h2>
+<table>
+  <thead><tr><th>Деталь</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr></thead>
+  <tbody>
+    {% for part in parts %}
+      <tr>
+        <td>{{ part.name }}</td>
+        <td>{{ part.quantity }}</td>
+        <td>{{ part.unit_sale_price }} ₽</td>
+        <td>{{ part.total }} ₽</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">Детали не добавлены</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<table class="totals">
+  <tr><td>Работы</td><td>{{ totals.works_total }} ₽</td></tr>
+  <tr><td>Детали</td><td>{{ totals.parts_total }} ₽</td></tr>
+  <tr><td>Итого</td><td>{{ totals.current_total }} ₽</td></tr>
+  <tr><td>Утверждено</td><td>{% if totals.approved_total is not none %}{{ totals.approved_total }} ₽{% else %}—{% endif %}</td></tr>
+  <tr><td>Оплачено</td><td>{{ totals.paid_total }} ₽</td></tr>
+  <tr><td>Остаток</td><td>{% if totals.balance is not none %}{{ totals.balance }} ₽{% else %}—{% endif %}</td></tr>
+</table>
+
+<div class="signatures">
+  <div class="signature">Клиент</div>
+  <div class="signature">Исполнитель</div>
+</div>
+{% endblock %}

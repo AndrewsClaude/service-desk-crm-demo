@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-primary-soft);
+}
+
+/* Compact card layout for data tables on phones. The table markup stays the
+   same; labels come from the per-table rules below instead of a duplicate
+   mobile-only DOM. */
+@media (max-width: 1023px) {
+  .table-cards {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  .table-cards thead {
+    display: none;
+  }
+
+  .table-cards tbody {
+    display: block;
+  }
+
+  .table-cards tr {
+    display: block;
+    margin-bottom: 10px;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .table-cards td {
+    position: relative;
+    display: block;
+    min-height: 26px;
+    padding: 4px 0 4px 45% !important;
+    border: 0 !important;
+    overflow: visible !important;
+    text-align: right;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    max-width: none !important;
+    word-break: break-word;
+  }
+
+  .table-cards td::before {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 42%;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 18px;
+    text-align: left;
+  }
+
+  .table-orders td:nth-child(1)::before { content: "Номер"; }
+  .table-orders td:nth-child(2)::before { content: "Дата"; }
+  .table-orders td:nth-child(3)::before { content: "Клиент"; }
+  .table-orders td:nth-child(4)::before { content: "Устройство"; }
+  .table-orders td:nth-child(5)::before { content: "Проблема"; }
+  .table-orders td:nth-child(6)::before { content: "Статус"; }
+  .table-orders td:nth-child(7)::before { content: "Мастера"; }
+  .table-orders td:nth-child(8)::before { content: "Стоимость"; }
+
+  .table-clients td:nth-child(1)::before { content: "Имя"; }
+  .table-clients td:nth-child(2)::before { content: "Телефон"; }
+  .table-clients td:nth-child(3)::before { content: "E-mail"; }
+  .table-clients td:nth-child(4)::before { content: "Заявки"; }
+  .table-clients td:nth-child(5)::before { content: "Добавлен"; }
+
+  .table-devices td:nth-child(1)::before { content: "Тип"; }
+  .table-devices td:nth-child(2)::before { content: "Бренд"; }
+  .table-devices td:nth-child(3)::before { content: "Модель"; }
+  .table-devices td:nth-child(4)::before { content: "Серийный номер"; }
+  .table-devices td:nth-child(5)::before { content: "Клиент"; }
+
+  .table-history td:nth-child(1)::before { content: "Номер"; }
+  .table-history td:nth-child(2)::before { content: "Дата"; }
+  .table-history td:nth-child(3)::before { content: "Статус"; }
+
+  .table-inventory td:nth-child(1)::before { content: "Наименование"; }
+  .table-inventory td:nth-child(2)::before { content: "Артикул"; }
+  .table-inventory td:nth-child(3)::before { content: "Категория"; }
+  .table-inventory td:nth-child(4)::before { content: "Остаток"; }
+  .table-inventory td:nth-child(5)::before { content: "Минимум"; }
+  .table-inventory td:nth-child(6)::before { content: "Цена продажи"; }
+  .table-inventory td:nth-child(7)::before { content: "Закупка"; }
+
+  .table-movements td:nth-child(1)::before { content: "Дата"; }
+  .table-movements td:nth-child(2)::before { content: "Тип"; }
+  .table-movements td:nth-child(3)::before { content: "Количество"; }
+  .table-movements td:nth-child(4)::before { content: "Заявка"; }
+  .table-movements td:nth-child(5)::before { content: "Пользователь"; }
+  .table-movements td:nth-child(6)::before { content: "Комментарий"; }
+
+  .table-load td:nth-child(1)::before { content: "Мастер"; }
+  .table-load td:nth-child(2)::before { content: "Активные заявки"; }
+  .table-load td:nth-child(3)::before { content: "Работы"; }
+  .table-load td:nth-child(4)::before { content: "Доля"; }
+
+  .table-works td:nth-child(1)::before { content: "Работа"; }
+  .table-works td:nth-child(2)::before { content: "Исполнитель"; }
+  .table-works td:nth-child(3)::before { content: "Дата"; }
+  .table-works td:nth-child(4)::before { content: "Стоимость"; }
+  .table-works td:nth-child(5)::before { content: "Действия"; }
+
+  .table-parts td:nth-child(1)::before { content: "Запчасть"; }
+  .table-parts td:nth-child(2)::before { content: "Количество"; }
+  .table-parts td:nth-child(3)::before { content: "Цена"; }
+  .table-parts td:nth-child(4)::before { content: "Сумма"; }
+  .table-parts td:nth-child(5)::before { content: "Статус"; }
+  .table-parts td:nth-child(6)::before { content: "Запросил"; }
+  .table-parts td:nth-child(7)::before { content: "Действия"; }
+
+  .table-estimates td:nth-child(1)::before { content: "Дата"; }
+  .table-estimates td:nth-child(2)::before { content: "Сумма"; }
+  .table-estimates td:nth-child(3)::before { content: "Статус"; }
+  .table-estimates td:nth-child(4)::before { content: "Автор"; }
+
+  .table-audit td:nth-child(1)::before { content: "Дата"; }
+  .table-audit td:nth-child(2)::before { content: "Пользователь"; }
+  .table-audit td:nth-child(3)::before { content: "Действие"; }
+  .table-audit td:nth-child(4)::before { content: "Объект"; }
+  .table-audit td:nth-child(5)::before { content: "Описание"; }
+
+  .table-staff td:nth-child(1)::before { content: "Имя"; }
+  .table-staff td:nth-child(2)::before { content: "Роль"; }
+  .table-staff td:nth-child(3)::before { content: "Логин"; }
+  .table-staff td:nth-child(4)::before { content: "Специализация"; }
+  .table-staff td:nth-child(5)::before { content: "Статус"; }
+  .table-staff td:nth-child(6)::before { content: "Действия"; }
+}
