@@ -23,7 +23,7 @@ curl -fsS http://localhost:8000/api/health
 docker compose exec backend python -m pytest tests -q
 ```
 
-Запускать нужно именно `python -m pytest`: при вызове `pytest` пакет `app` импортируется из `site-packages`, где нет HTML-шаблонов документов, и тесты квитанции и акта падают с `TemplateNotFound`.
+Работают обе формы запуска: HTML-шаблоны квитанции и акта включены в `package-data` (`backend/pyproject.toml`), поэтому `pytest` находит их и в пакете из `site-packages`, и в копии из рабочего каталога.
 
 Один файл или один тест:
 

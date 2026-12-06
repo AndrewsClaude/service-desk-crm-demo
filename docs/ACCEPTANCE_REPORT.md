@@ -68,7 +68,7 @@
 ## 3. Ограничения и примечания
 
 - Порт `5173` во время проверки 2026-12-04 был занят локальным Vite dev-сервером, поэтому frontend-контейнер проверялся на `FRONTEND_PORT=5174`. После проверки dev-сервер перезапущен на `5173`; для чистого запуска по README `docker compose up --build` порт должен быть свободен.
-- **Запуск тестов только через `python -m pytest`.** Вызов `docker compose exec backend pytest tests` импортирует `app` из `site-packages`, где нет HTML-шаблонов, и даёт `6 failed, 187 passed` (`TemplateNotFound: receipt.html/act.html`), включая `test_approved_estimate_matches_current_composition`. С `python -m pytest` те же тесты дают `193 passed`. README исправлен; в Dockerfile шаблоны не включены в пакет (нет `package-data`) — исправление кода не выполнялось без отдельного согласования.
+- **Запуск тестов через `pytest` и `python -m pytest`.** Ранее вызов `docker compose exec backend pytest tests` импортировал `app` из `site-packages`, где не было HTML-шаблонов, и давал `6 failed, 187 passed` (`TemplateNotFound: receipt.html/act.html`), включая `test_approved_estimate_matches_current_composition`, а `python -m pytest` — `193 passed`. Дефект исправлен: шаблоны объявлены в `package-data` (`backend/pyproject.toml`). После пересборки образа проверено, что в `site-packages/app/templates` есть `act.html`, `base_print.html` и `receipt.html`, а `pytest tests/test_documents.py tests/test_estimates.py -q` без `python -m` даёт `21 passed`. Полный набор после исправления повторно не прогонялся.
 - **Коды ошибок в API расходятся со спецификацией** (этап 2): `POST /orders/{id}/reopen` вне допустимого состояния возвращает `reopen_not_allowed` вместо `invalid_transition`; переход мастера без pending-запчастей возвращает `precondition_failed` вместо `invalid_transition`; повторный запрос уже утверждённой детали даёт `duplicate_active_part`. `docs/API.md` в этих местах оставлен без изменений: это контракт, а отклонение зафиксировано здесь.
 - Frontend-фреймворка тестов нет: проверка — `npm run build` и функциональный прогон; unit-тестов frontend не существует.
 - Критерий 29 проверен автоматизированным эквивалентом (API smoke + pytest), а не повторным ручным прохождением 14 экранов; все переходы, документы, оплаты и роли покрыты тестами.
@@ -82,7 +82,7 @@
 # backend (на 2026-12-06 — в контейнере)
 docker compose exec backend python -m pytest tests -q
 # 193 passed, 1 warning in 396.37s
-# (запуск `pytest tests` без python -m даёт 6 failed, 187 passed — см. §3)
+# (запуск `pytest tests` без python -m после исправления package-data — см. §3)
 
 # сборка frontend
 cd frontend && npm run build
